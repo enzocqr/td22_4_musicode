@@ -1,0 +1,7 @@
+{
+    "name": "enzocqr/td22_4_musicode",
+    "type": "project",
+    "require": {
+        "vlucas/phpdotenv": "^5.8"
+    }
+}
