@@ -10,18 +10,19 @@ function getMusiqueById(PDO $pdo, int $id): array|false {
 }
 
 function existeMusique(PDO $pdo, string $titre, string $auteur): bool {
-    $stmt = $pdo->prepare('SELECT 1 FROM Musique WHERE titre = ? and auteur = ? LIMIT 1');
-    $stmt->execute([trim($titre),trim($auteur)]);
+    $stmt = $pdo->prepare('SELECT 1 FROM Musique WHERE titre = ? AND auteur = ? LIMIT 1');
+    $stmt->execute([trim($titre), trim($auteur)]);
     return (bool) $stmt->fetch();
 }
-   
 
 function addMusique(PDO $pdo, string $titre, string $auteur, int $duree, ?string $album): int {
-    if (existeMusique($pdo, $titre,$auteur) == False) {
-        $stmt = $pdo->prepare('INSERT INTO Musique (titre, auteur, duree, album) VALUES (?, ?, ?, ?)');
-        $stmt->execute([$titre, $auteur, $duree, $album]);
-        return (int) $pdo->lastInsertId();
+    $stmt = $pdo->prepare('INSERT INTO Musique (titre, auteur, duree, album) VALUES (?, ?, ?, ?)');
+    $stmt->execute([$titre, $auteur, $duree, $album]);
+    return (int) $pdo->lastInsertId();
+}
 
-    }
-       
+function getIdsBibliotheque(PDO $pdo, int $idUtilisateur): array {
+    $stmt = $pdo->prepare('SELECT id_musique FROM Avoir WHERE id_utilisateur = ?');
+    $stmt->execute([$idUtilisateur]);
+    return $stmt->fetchAll(PDO::FETCH_COLUMN);
 }

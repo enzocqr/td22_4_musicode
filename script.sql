@@ -25,3 +25,17 @@ FOREIGN KEY(id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CAS
 FOREIGN KEY(id_musique) REFERENCES Musique(id_musique) ON DELETE CASCADE,
 CHECK (note BETWEEN 0 AND 5)
 );
+
+INSERT INTO Utilisateur (nom_utilisateur, email, mot_de_passe) VALUES
+('Staf',  'staf@test.fr',  '$2y$10$On2uHMXgKVPtAPfaAtDlhuJybP8KTsrsMxVIovhtkGciec7WLr5Ji'),
+('Alice', 'alice@test.fr', '$2y$10$On2uHMXgKVPtAPfaAtDlhuJybP8KTsrsMxVIovhtkGciec7WLr5Ji');
+
+INSERT INTO Musique (titre, auteur, duree, album) VALUES
+('Get Lucky', 'Daft Punk', 369, 'Random Access Memories'),
+('Bohemian Rhapsody', 'Queen', 354, 'A Night at the Opera'),
+('Blinding Lights', 'The Weeknd', 200, 'After Hours'),
+('Alors on danse', 'Stromae', 206, 'Cheese'),
+('Tout oublier', 'Angèle', 200, NULL);
+
+INSERT INTO Avoir (id_utilisateur, id_musique, note) VALUES
+(1, 1, 5), (1, 3, NULL), (2, 2, 4);

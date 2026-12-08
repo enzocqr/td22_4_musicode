@@ -1,0 +1,48 @@
+<?php
+require_once __DIR__ . '/../models/musique.php';
+
+requireLogin();
+
+$errors = [];
+$titre = $auteur = $album = '';
+$minutes = '3';
+$secondes = '0';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $titre    = trim($_POST['titre'] ?? '');
+    $auteur   = trim($_POST['auteur'] ?? '');
+    $album    = trim($_POST['album'] ?? '');
+    $minutes  = trim($_POST['minutes'] ?? '');
+    $secondes = trim($_POST['seconds'] ?? '');
+
+    if ($titre === '' || mb_strlen($titre) > 255) {
+        $errors[] = 'Le titre est obligatoire (255 caractères max).';
+    }
+    if ($auteur === '' || mb_strlen($auteur) > 255) {
+        $errors[] = "L'artiste est obligatoire (255 caractères max).";
+    }
+    if (mb_strlen($album) > 255) {
+        $errors[] = "L'album fait 255 caractères max.";
+    }
+
+    $min = filter_var($minutes, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 999]]);
+    $sec = filter_var($secondes, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 59]]);
+    if ($min === false || $sec === false || $min * 60 + $sec === 0) {
+        $errors[] = 'La durée est invalide (minutes de 0 à 999, secondes de 0 à 59).';
+    }
+
+    if (empty($errors)) {
+        if (existeMusique($pdo, $titre, $auteur)) {
+            $errors[] = 'Cette musique existe déjà.';
+        } else {
+            $id = addMusique($pdo, $titre, $auteur, $min * 60 + $sec, $album === '' ? null : $album);
+            redirect('/musics/' . $id);
+        }
+    }
+}
+
+$title = 'Nouvelle musique';
+ob_start();
+require __DIR__ . '/../views/music_add.php';
+$content = ob_get_clean();
+require __DIR__ . '/../views/layout/main.php';
