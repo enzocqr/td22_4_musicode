@@ -34,6 +34,7 @@ $routes = [
     '/logout' => 'logout.php',
     '/account' => 'account.php',
     '/library' => 'library.php',
+    '/accueil' => 'accueil.php',
 ];
 
 if (isset($routes[$uri])) {
