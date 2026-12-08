@@ -23,10 +23,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['id_utilisateur'] = $user['id_utilisateur'];
             redirect('/library');
         } else {
-            $errors[] = "Email ou mot de passe incorect";
+            $errors[] = "Email ou mot de passe incorecte";
         }
     }
 
     
 }
+
+
+$title = 'Connexion';
+ob_start();
 require __DIR__ . '/../views/login.php';
+$content = ob_get_clean();
+require __DIR__ . '/../views/layout/main.php';

@@ -35,4 +35,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
+$title = 'Inscription';
+ob_start();
 require __DIR__ . '/../views/register.php';
+$content = ob_get_clean();
+require __DIR__ . '/../views/layout/main.php';
