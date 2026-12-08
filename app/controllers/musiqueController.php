@@ -15,10 +15,32 @@ function voirMusique(PDO $pdo,int $id): void {
 }
 
 
-function ajouterMusique(PDO $pdo, string $titre, string $auteur, int $duree, ?string $album) : void {
-    $musiques = addMusique($pdo,$titre,  $auteur,  $duree, $album);
-    require __DIR__ . '/../views/musics/ajouter_musique.php';//pareil modifier
+function ajouterMusique(PDO $pdo) : void {
+        if (empty($_SESSION['user_id'])) {
+            header('Location: /login');
+            exit;
+        }
+        $erreurs = [];
+    
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $titre  = trim($_POST['titre'] ?? '');
+            $auteur = trim($_POST['auteur'] ?? '');
+            $duree  = (int) trim($_POST['duree'] ?? 0);
+            
+            $album = trim($_POST['album'] ?? '');
+            // 3. valider : champs vides ? trop longs ? durée au format mm:ss ?
+            
+            //    existeMusique() → si true, ajouter une erreur
+    
+            // 4. si $erreurs est vide :
+            //    addMusique(...) puis header('Location: ...') et exit
+        }
+    
+        // 5. afficher la vue du formulaire (avec les erreurs s'il y en a)
+        require __DIR__ . '/../views/musics/ajouter_musique.php';
+    }
 
 }
+
 
 ?>
