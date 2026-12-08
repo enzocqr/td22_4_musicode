@@ -1,9 +1,9 @@
 <?php
 session_start();
 
-require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/vendor/autoload.php';
 
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/..');
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->load();    
 
 $pdo = new PDO(
@@ -16,7 +16,7 @@ $pdo = new PDO(
     ]
 );
 
-require __DIR__ . '/../app/helpers.php';
+require __DIR__ . '/app/helpers.php';
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = substr($uri, strlen($_ENV['BASE_PATH'] ?? ''));
@@ -24,7 +24,7 @@ if ($uri === '') {
     $uri = '/';
 }
 
-$controllers = __DIR__ . '/../app/controllers/';
+$controllers = __DIR__ . '/app/controllers/';
 
 $routes = [
     '/' => 'musics.php',
