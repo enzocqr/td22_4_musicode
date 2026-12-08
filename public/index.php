@@ -16,6 +16,8 @@ $pdo = new PDO(
     ]
 );
 
+require __DIR__ . '/../app/helpers.php';
+
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = substr($uri, strlen($_ENV['BASE_PATH'] ?? ''));
 if ($uri === '') {
