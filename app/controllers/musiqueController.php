@@ -6,41 +6,54 @@ function musicsIndex(PDO $pdo): void {
     require __DIR__ . '/../views/musics/index.php';
 }
 
-function voirMusique(PDO $pdo,int $id): void {
-    $musiques=getMusiqueById($pdo,$id);
-    if (getMusiqueById($pdo,$id)!=true) {
+function voirMusique(PDO $pdo, int $id): void {
+    $musique = getMusiqueById($pdo, $id);
+    if (!$musique) {
+        http_response_code(404);
         echo "Cette musique n'existe pas";
+        return;
     }
-    require __DIR__ . '/../views/musics/show.php'; //modifier si jamais la vu qui permet de voir un détail ne se nomme mais show
+    require __DIR__ . '/../views/musics/show.php'; // modifier si la vue détail ne se nomme pas show
 }
 
+function ajouterMusique(PDO $pdo): void {
+    if (empty($_SESSION['user_id'])) {
+        header('Location: /login');
+        exit;
+    }
+    $erreurs = [];
 
-function ajouterMusique(PDO $pdo) : void {
-        if (empty($_SESSION['user_id'])) {
-            header('Location: /login');
-            exit;
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $titre  = trim($_POST['titre'] ?? '');
+        $auteur = trim($_POST['auteur'] ?? '');
+        $duree  = trim($_POST['duree'] ?? '');
+        $album  = trim($_POST['album'] ?? '');
+
+        if ($titre === '' || mb_strlen($titre) > 255) {
+            $erreurs[] = 'Le titre est obligatoire (255 caractères max).';
         }
-        $erreurs = [];
-    
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $titre  = trim($_POST['titre'] ?? '');
-            $auteur = trim($_POST['auteur'] ?? '');
-            $duree  = (int) trim($_POST['duree'] ?? 0);
-            
-            $album = trim($_POST['album'] ?? '');
-            // 3. valider : champs vides ? trop longs ? durée au format mm:ss ?
-            
-            //    existeMusique() → si true, ajouter une erreur
-    
-            // 4. si $erreurs est vide :
-            //    addMusique(...) puis header('Location: ...') et exit
+        if ($auteur === '' || mb_strlen($auteur) > 255) {
+            $erreurs[] = "L'auteur est obligatoire (255 caractères max).";
         }
-    
-        // 5. afficher la vue du formulaire (avec les erreurs s'il y en a)
-        require __DIR__ . '/../views/musics/ajouter_musique.php';
+        if (mb_strlen($album) > 255) {
+            $erreurs[] = "L'album fait 255 caractères max.";
+        }
+        if (!preg_match('/^(\d{1,3}):([0-5]\d)$/', $duree, $matches)) {
+            $erreurs[] = 'La durée doit être au format mm:ss.';
+        }
+
+        if (empty($erreurs)) {
+            $dureeSecondes = (int)$matches[1] * 60 + (int)$matches[2];
+
+            if (existeMusique($pdo, $titre, $auteur)) {
+                $erreurs[] = 'Cette musique existe déjà.';
+            } else {
+                $id = addMusique($pdo, $titre, $auteur, $dureeSecondes, $album ?: null);
+                header('Location: /musics/' . $id);
+                exit;
+            }
+        }
     }
 
+    require __DIR__ . '/../views/musics/ajouter_musique.php';
 }
-
-
-?>
