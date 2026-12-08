@@ -9,7 +9,7 @@ $dotenv->load();
 $pdo = new PDO(
     'mysql:host=' . $_ENV['BDD_HOST'] . ';dbname=' . $_ENV['BDD_NAME'] . ';charset=utf8mb4',
     $_ENV['BDD_USER'],
-    $_ENV['BDD_PASS'],
+    $_ENV['BDD_PASSWORD'],
     [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
