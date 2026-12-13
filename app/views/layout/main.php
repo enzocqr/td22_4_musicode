@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $title ?? 'Musicode' ?></title>
-    <link rel="icon" href="<?= $_ENV['BASE_PATH'] ?? '' ?>/public/img/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="<?= $_ENV['BASE_PATH'] ?? '' ?>/public/img/logo.png" type="image/png">
 
     <!-- Police Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
