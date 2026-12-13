@@ -26,9 +26,9 @@ if ($uri === '') {
 
 $controllers = __DIR__ . '/app/controllers/';
 
+require $controllers . 'musiqueController.php';
+
 $routes = [
-    '/' => 'musics.php',
-    '/musics' => 'musics.php',
     '/login' => 'login.php',
     '/register' => 'register.php',
     '/logout' => 'logout.php',
@@ -36,11 +36,14 @@ $routes = [
     '/library' => 'library.php',
 ];
 
-if (isset($routes[$uri])) {
-    require $controllers . $routes[$uri];
+if ($uri === '/' || $uri === '/musics') {
+    musicsIndex($pdo);
+} elseif ($uri === '/musics/add') {
+    ajouterMusique($pdo);
 } elseif (preg_match('#^/musics/(\d+)$#', $uri, $matches)) {
-    $id = (int) $matches[1];
-    require $controllers . 'music.php';
+    voirMusique($pdo, (int) $matches[1]);
+} elseif (isset($routes[$uri])) {
+    require $controllers . $routes[$uri];
 } else {
     http_response_code(404);
     echo 'Page introuvable';

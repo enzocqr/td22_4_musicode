@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $title ?? 'Musicode' ?></title>
-    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="<?= $_ENV['BASE_PATH'] ?? '' ?>/public/img/logo.svg" type="image/svg+xml">
 
     <!-- Police Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,10 +22,11 @@
     </style>
 </head>
 
-<body class="bg-slate-50 font-sans text-sm text-slate-900 antialiased">
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-sm text-slate-900 antialiased">
     <?php include __DIR__ .'/header.php'; ?>
 
-    <main>
+    <main class="flex-1">
+        <?php include __DIR__ . '/flash.php'; ?>
         <?= $content ?>   <!-- ici arrive la vue choisie par le contrôleur -->
     </main>
 
