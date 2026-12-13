@@ -1,8 +1,12 @@
 <?php
-$title = 'Mon compte';
+requireLogin();
+
+$idUtilisateur = $_SESSION['id_utilisateur']; 
+
+$title = 'Ma bibliothèque';
 
 ob_start();
-include __DIR__ . '/../views/library.php';
+require __DIR__ . '/../views/library.php';
 $content = ob_get_clean();
 
-include __DIR__ . '/../views/layout/main.php';
+require __DIR__ . '/../views/layout/main.php';
