@@ -55,4 +55,4 @@ Le site est alors accessible sur http://localhost:8000.
 
 ## Équipe
 
-Projet réalisé avec Axel Hamard, Mustafa et Hirow.
+Projet réalisé avec Axel Hamard, Mustafa Cafile.
